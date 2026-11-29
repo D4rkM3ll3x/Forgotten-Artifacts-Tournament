@@ -41,7 +41,8 @@ T._={n:'TBD',p:[],ph:1};
 const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
 const opt=x=>x?esc(x):'<span class="tbdn">?</span>';
 const optF=x=>opt(x&&fxn(x));
-const pl=k=>T[k].p.map(x=>x[0]+' ('+(x[1]?fxn(x[1]):'?')+')').join(' · ');
+// players of a team; optional list of names limits it to one match's line-up
+const pl=(k,only)=>T[k].p.filter(x=>!only||only.includes(x[0])).map(x=>x[0]+' ('+(x[1]?fxn(x[1]):'?')+')').join(' · ');
 const nm=k=>(T[k].ph?'<span class="tbdn">'+L.tbd+'</span>':esc(T[k].n))+(T[k].wc?' <span class="tag">WC</span>':'');
 const stTxt=s=>s==='Not scheduled yet'?L.notSched:s;
 // records before each round: rounds -> {rec, form, before}
@@ -93,7 +94,7 @@ if(document.getElementById('qstand')){
 }
 // one match card: [teamA, teamB, winner or '', status]
 const card=m=>{
- const done=!!m[2],side=(k,c)=>`<div class="side ${c}${done&&m[2]!==k?' lose':''}"><span class="ab">${L.team} ${c.toUpperCase()}</span><h5>${nm(k)}${done?`<span class="res ${m[2]===k?'W':'L'}">${m[2]===k?'W':'L'}</span>`:''}</h5><p>${esc(pl(k))}</p></div>`;
+ const done=!!m[2],side=(k,c)=>`<div class="side ${c}${done&&m[2]!==k?' lose':''}"><span class="ab">${L.team} ${c.toUpperCase()}</span><h5>${nm(k)}${done?`<span class="res ${m[2]===k?'W':'L'}">${m[2]===k?'W':'L'}</span>`:''}</h5><p>${esc(pl(k,m[4]&&m[4][k]))}</p></div>`;
  const notS=!m[3]||m[3]==='Not scheduled yet';
  const mid=done?`<div class="mid"><div class="score">${m[2]===m[0]?'1 – 0':'0 – 1'}</div><span class="chip">${L.played}</span></div>`:`<div class="mid"><div class="score">vs</div><span class="st">${esc(stTxt(m[3]||'Not scheduled yet'))}</span><span class="chip${notS?'':' live'}">${notS?L.open:L.scheduled}</span></div>`;
  return `<div class="match">${side(m[0],'a')}${mid}${side(m[1],'b')}</div>`;
