@@ -142,6 +142,8 @@ footer{padding:8mm 4mm}
 .chip.in{color:var(--steel);border-color:var(--steel)}
 .cutrow td{padding:0 !important;border:0 !important}
 .cutrow span{display:block;border-top:2px dashed var(--steel);color:var(--steel);font:600 12px/1 Cinzel,Forum,serif;padding:7px 0 11px}
+.cutrow.wc span{border-top-style:dotted;border-top-color:var(--mute);color:var(--mute)}
+.chip.wc{color:var(--ink);border-color:var(--mute);border-style:dashed}
 .rsel{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 18px}
 .rsel button{font:600 15px/1 Cinzel,Forum,serif;color:var(--mute);background:var(--box);border:1px solid var(--edge);border-radius:6px;padding:0 16px;min-height:44px;cursor:pointer}
 .rsel button[aria-pressed=true]{color:var(--bg);background:var(--ink);border-color:var(--ink)}
@@ -155,6 +157,7 @@ footer{padding:8mm 4mm}
 .res.W{background:var(--ink);color:var(--bg)}
 .res.L{background:var(--loss);color:#fbeae6}
 .mid{text-align:center;min-width:120px}
+.mnote{grid-column:1/-1;margin:2px 0 0;padding-top:10px;border-top:1px solid var(--edge);text-align:center;font-style:italic;font-size:15px;color:var(--ink)}
 .mid .score{font:700 22px/1 Cinzel,Forum,serif;color:var(--head)}
 .mid .st{display:block;margin-top:6px;font-size:13px;color:var(--mute)}
 .chip{display:inline-block;font-size:12px;border:1px solid var(--edge);border-radius:20px;padding:1px 9px;color:var(--mute);margin-top:6px}
@@ -445,6 +448,7 @@ aside nav a:hover,aside nav a:focus-visible{border-left-color:var(--steel) !impo
   <section id="qualifier">
    <h2>Открытая квалификация</h2>
    <p><b>1–7 декабря.</b> Сыграйте одну или несколько игр с турнирным модом против любых зарегистрированных команд. Каждая команда должна сыграть хотя бы одну игру. 10 лучших команд проходят в основной этап, см. таблицу отбора в разделе <a href="#scoreboard">Результаты</a>.</p>
+   <p><b>Примечание:</b> этот этап также задуман как тренировка перед основным этапом, поэтому игрокам рекомендуется сыграть как можно больше игр.</p>
    <div id="qlist"></div>
    <p class="ver">Сообщайте о каждой отборочной игре со скриншотом финального экрана в ветке Forgotten Artifacts Tournament в Discord.</p>
   </section>
@@ -471,7 +475,7 @@ aside nav a:hover,aside nav a:focus-visible{border-left-color:var(--steel) !impo
  <main class="wrapc">
   <section id="qstandings">
    <h2>Открытая квалификация</h2>
-   <p>В основной этап проходят <span id="qcut"></span> лучших из <span id="qcount"></span> команд. В случаях ничьих за последние места решение принимает организатор.</p>
+   <p>В основной этап проходят <span id="qcut"></span> лучших из <span id="qcount"></span> команд. В случаях ничьих за последние места решение принимает организатор. Места 11 и 12 ещё могут пройти по вайлдкарду.</p>
    <div class="qwrap">
     <div class="tbl scroll"><table class="board qboard">
      <thead><tr><th>#</th><th>Команда</th><th class="n hm">Игры</th><th class="n">В</th><th class="n">П</th><th>Статус</th></tr></thead>

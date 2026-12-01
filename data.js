@@ -28,13 +28,17 @@ const S=[
 ];
 
 // Open Qualifier, 1–7 December: every game as [teamA, teamB, winner or '', status].
-// Optional 5th entry: line-up for this game, e.g. {j:['M3ll3x','Fuziorak']} (otherwise all team players are shown).
+// Optional 5th entry: line-up for this game, e.g. {j:['M3ll3x','Fuziorak']} (otherwise all team players are shown; use {} to skip).
+// Optional 6th entry: a short note shown under the game, e.g. how it was won.
 // Scheduled game: winner '' and a date as status, e.g. ['a','b','','Tue 3 Dec, 19:00 CET']. Played game: ['a','b','a'].
 // Teams may play one or more games against any registered team. The best QCUT teams advance.
 const QCUT=10;
+// Places right below the cut that may still advance as Wildcards (Style Points, organizer decides).
+const QWC=2;
 const QG=[
  ['f','m','','Wed, Dec 2 · 6:15 PM GMT-6 (Thu, Dec 3 · 12:15 AM UTC)'],
- ['j','k','','Thu, Dec 3 · 1:00 PM UTC',{j:['M3ll3x','Fuziorak']}]
+ ['j','k','','Thu, Dec 3 · 1:00 PM UTC',{j:['M3ll3x','Fuziorak']}],
+ ['j','g','g','Tue, Dec 1 · 5:15 PM CET',{j:['M3ll3x','peppi']},"Finished by an Ork boss 2v1 rush on M3ll3x's city."]
 ];
 
 // Main Event rounds: one array per round, each match [teamA, teamB, winner or '', status]

@@ -141,6 +141,8 @@ footer{padding:8mm 4mm}
 .chip.in{color:var(--steel);border-color:var(--steel)}
 .cutrow td{padding:0 !important;border:0 !important}
 .cutrow span{display:block;border-top:2px dashed var(--steel);color:var(--steel);font:600 12px/1 Cinzel,Forum,serif;padding:7px 0 11px}
+.cutrow.wc span{border-top-style:dotted;border-top-color:var(--mute);color:var(--mute)}
+.chip.wc{color:var(--ink);border-color:var(--mute);border-style:dashed}
 .rsel{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 18px}
 .rsel button{font:600 15px/1 Cinzel,serif;color:var(--mute);background:var(--box);border:1px solid var(--edge);border-radius:6px;padding:0 16px;min-height:44px;cursor:pointer}
 .rsel button[aria-pressed=true]{color:var(--bg);background:var(--ink);border-color:var(--ink)}
@@ -154,6 +156,7 @@ footer{padding:8mm 4mm}
 .res.W{background:var(--ink);color:var(--bg)}
 .res.L{background:var(--loss);color:#fbeae6}
 .mid{text-align:center;min-width:120px}
+.mnote{grid-column:1/-1;margin:2px 0 0;padding-top:10px;border-top:1px solid var(--edge);text-align:center;font-style:italic;font-size:15px;color:var(--ink)}
 .mid .score{font:700 22px/1 Cinzel,serif;color:var(--head)}
 .mid .st{display:block;margin-top:6px;font-size:13px;color:var(--mute)}
 .chip{display:inline-block;font-size:12px;border:1px solid var(--edge);border-radius:20px;padding:1px 9px;color:var(--mute);margin-top:6px}
@@ -444,6 +447,7 @@ aside nav a:hover,aside nav a:focus-visible{border-left-color:var(--steel) !impo
   <section id="qualifier">
    <h2>Open Qualifier</h2>
    <p><b>1–7 December.</b> Play one or more games with the tournament mod against any registered team. Every team must play at least one game. The 10 best teams advance to the Main Event, see the qualifier table on the <a href="#scoreboard">Scoreboard</a>.</p>
+   <p><b>Note:</b> This phase is also meant as practice for the Main Event, so players are encouraged to play as many games as possible.</p>
    <div id="qlist"></div>
    <p class="ver">Report every qualifier game with a screenshot of the end screen in the Forgotten Artifacts Tournament thread on Discord.</p>
   </section>
@@ -470,7 +474,7 @@ aside nav a:hover,aside nav a:focus-visible{border-left-color:var(--steel) !impo
  <main class="wrapc">
   <section id="qstandings">
    <h2>Open Qualifier</h2>
-   <p>The <span id="qcut"></span> best of the <span id="qcount"></span> teams advance to the Main Event. Ties for the last places are decided by the organizer.</p>
+   <p>The <span id="qcut"></span> best of the <span id="qcount"></span> teams advance to the Main Event. Ties for the last places are decided by the organizer. Places 11 and 12 may still advance as Wildcards.</p>
    <div class="qwrap">
     <div class="tbl scroll"><table class="board qboard">
      <thead><tr><th>#</th><th>Team</th><th class="n hm">Played</th><th class="n">W</th><th class="n">L</th><th>Status</th></tr></thead>
