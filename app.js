@@ -6,7 +6,7 @@ const L={
  en:{
   tbd:'TBD',notSched:'Not scheduled yet',round:'Round',
   pairLater:'Pairings follow',qNoGame:'No game yet',qIn:'Main Event',qOut:'Out',qTie:'Tie',qCutLine:n=>'Top '+n+' advance to the Main Event',qWc:'Wildcard?',qWcLine:(x,y)=>'Places '+x+'–'+y+': potential Wildcards',qEmpty:'No qualifier games yet. Scheduled and played games appear here.',awaiting:'Awaiting teams',completed:'Completed',inProgress:'In progress',
-  team:'Team',played:'Played',open:'Open',scheduled:'Scheduled',
+  team:'Team',played:'Played',playing:'Playing now',open:'Open',scheduled:'Scheduled',
   pairPrev:'Pairings for this round are published once the previous round is complete.',
   standEmpty:'Standings appear here after the first results of Round 1 are reported.',
   spEmpty:'No Style Points awarded yet. Commentators award them during the Main Event.',
@@ -16,7 +16,7 @@ const L={
  de:{
   tbd:'Offen',notSched:'Noch kein Termin',round:'Runde',
   pairLater:'Paarungen folgen',qNoGame:'Noch kein Spiel',qIn:'Hauptturnier',qOut:'Raus',qTie:'Gleichstand',qCutLine:n=>'Die besten '+n+' ziehen ins Hauptturnier ein',qWc:'Wildcard?',qWcLine:(x,y)=>'Plätze '+x+'–'+y+': mögliche Wildcards',qEmpty:'Noch keine Quali-Spiele. Angesetzte und gespielte Spiele erscheinen hier.',awaiting:'Warten auf Teams',completed:'Abgeschlossen',inProgress:'Läuft',
-  team:'Team',played:'Gespielt',open:'Offen',scheduled:'Angesetzt',
+  team:'Team',played:'Gespielt',playing:'Läuft gerade',open:'Offen',scheduled:'Angesetzt',
   pairPrev:'Paarungen für diese Runde erscheinen, sobald die vorherige Runde abgeschlossen ist.',
   standEmpty:'Die Tabelle erscheint, sobald die ersten Ergebnisse aus Runde 1 gemeldet sind.',
   spEmpty:'Noch keine Style Points vergeben. Die Kommentatoren vergeben sie während des Hauptturniers.',
@@ -26,7 +26,7 @@ const L={
  ru:{
   tbd:'Не определено',notSched:'Время не назначено',round:'Раунд',
   pairLater:'Пары позже',qNoGame:'Ещё не играла',qIn:'Основной этап',qOut:'Выбыла',qTie:'Ничья',qCutLine:n=>'Лучшие '+n+' проходят в основной этап',qWc:'Вайлдкард?',qWcLine:(x,y)=>'Места '+x+'–'+y+': возможные вайлдкарды',qEmpty:'Отборочных игр пока нет. Назначенные и сыгранные игры появятся здесь.',awaiting:'Ожидание команд',completed:'Завершён',inProgress:'Идёт',
-  team:'Команда',played:'Сыгран',open:'Открыт',scheduled:'Назначен',
+  team:'Команда',played:'Сыгран',playing:'Идёт сейчас',open:'Открыт',scheduled:'Назначен',
   pairPrev:'Пары этого раунда публикуются после завершения предыдущего.',
   standEmpty:'Таблица появится после первых результатов раунда 1.',
   spEmpty:'Очки стиля ещё не начислены. Комментаторы начисляют их во время основного этапа.',
@@ -77,31 +77,35 @@ document.getElementById('swiss').innerHTML=swiss(R,M.before,L.round);
 if(document.getElementById('qstand')){
  // qualifier standings with cut line
  const played=k=>Q.rec[k][0]+Q.rec[k][1];
- const qs=real.slice().sort((x,y)=>(played(y)>0)-(played(x)>0)||Q.rec[y][0]-Q.rec[x][0]||Q.rec[x][1]-Q.rec[y][1]||T[x].n.localeCompare(T[y].n));
+ // a team in a game that is being played right now has met the one-game requirement
+ const liveT=new Set(QGs.filter(m=>!m[2]&&m[3]&&m[3][0]==='!').flatMap(m=>[m[0],m[1]]));
+ const act=k=>played(k)>0||liveT.has(k);
+ const qs=real.slice().sort((x,y)=>act(y)-act(x)||Q.rec[y][0]-Q.rec[x][0]||Q.rec[x][1]-Q.rec[y][1]||T[x].n.localeCompare(T[y].n));
  const anyQ=QGs.some(m=>m[2]);
  const key=k=>Q.rec[k].join('-');
- const tieKey=qs.length>QC&&played(qs[QC-1])>0&&key(qs[QC-1])===key(qs[QC])?key(qs[QC-1]):null;
+ const tieKey=qs.length>QC&&act(qs[QC-1])&&key(qs[QC-1])===key(qs[QC])?key(qs[QC-1]):null;
  let qr=0,qp='';
  document.getElementById('qcount').textContent=real.length;
  document.getElementById('qcut').textContent=QC;
  document.getElementById('qstand').innerHTML=qs.map((k,i)=>{
-  const p=played(k);
-  if(p&&key(k)!==qp){qr=i+1;qp=key(k)}
-  const st=!p?['',L.qNoGame]:tieKey&&key(k)===tieKey?[' live',L.qTie]:i<QC?[' in',L.qIn]:i<QC+QW?[' wc',L.qWc]:[' out',L.qOut];
-  const row=`<tr class="${i<QC&&p?'qin':''}"><td class="rk">${p?qr:'–'}</td><td><span class="tm">${nm(k)}</span></td><td class="n hm">${p}</td><td class="n">${Q.rec[k][0]}</td><td class="n">${Q.rec[k][1]}</td><td><span class="chip${st[0]}">${st[1]}</span></td></tr>`;
+  const p=played(k),on=act(k);
+  if(on&&key(k)!==qp){qr=i+1;qp=key(k)}
+  const st=!on?['',L.qNoGame]:tieKey&&key(k)===tieKey?[' live',L.qTie]:i<QC?[' in',L.qIn]:i<QC+QW?[' wc',L.qWc]:[' out',L.qOut];
+  const row=`<tr class="${i<QC&&on?'qin':''}"><td class="rk">${on?qr:'–'}</td><td><span class="tm">${nm(k)}</span>${liveT.has(k)?`<span class="fx">${L.playing}</span>`:''}</td><td class="n hm">${p}</td><td class="n">${Q.rec[k][0]}</td><td class="n">${Q.rec[k][1]}</td><td><span class="chip${st[0]}">${st[1]}</span></td></tr>`;
   return row+(anyQ&&i===QC-1&&qs.length>QC?`<tr class="cutrow"><td colspan="6"><span>${L.qCutLine(QC)}</span></td></tr>`:'')+(anyQ&&QW&&i===QC+QW-1&&qs.length>QC+QW?`<tr class="cutrow wc"><td colspan="6"><span>${L.qWcLine(QC+1,QC+QW)}</span></td></tr>`:'');
  }).join('');
 }
 // one match card: [teamA, teamB, winner or '', status]
 const card=m=>{
  const done=!!m[2],side=(k,c)=>`<div class="side ${c}${done&&m[2]!==k?' lose':''}"><span class="ab">${L.team} ${c.toUpperCase()}</span><h5>${nm(k)}${done?`<span class="res ${m[2]===k?'W':'L'}">${m[2]===k?'W':'L'}</span>`:''}</h5><p>${esc(pl(k,m[4]&&m[4][k]))}</p></div>`;
- const notS=!m[3]||m[3]==='Not scheduled yet';
- const mid=done?`<div class="mid"><div class="score">${m[2]===m[0]?'1 – 0':'0 – 1'}</div>${m[3]&&!notS?`<span class="st">${esc(m[3])}</span>`:''}<span class="chip">${L.played}</span></div>`:`<div class="mid"><div class="score">vs</div><span class="st">${esc(stTxt(m[3]||'Not scheduled yet'))}</span><span class="chip${notS?'':' live'}">${notS?L.open:L.scheduled}</span></div>`;
+ const notS=!m[3]||m[3]==='Not scheduled yet',now=!!m[3]&&m[3][0]==='!';
+ const mid=done?`<div class="mid"><div class="score">${m[2]===m[0]?'1 – 0':'0 – 1'}</div>${m[3]&&!notS?`<span class="st">${esc(m[3])}</span>`:''}<span class="chip">${L.played}</span></div>`:`<div class="mid"><div class="score">vs</div><span class="st">${esc(stTxt((m[3]||'Not scheduled yet').replace(/^!/,'')))}</span><span class="chip${notS?'':' live'}">${notS?L.open:now?L.playing:L.scheduled}</span></div>`;
  return `<div class="match">${side(m[0],'a')}${mid}${side(m[1],'b')}${m[5]?`<p class="mnote">${esc(m[5])}</p>`:''}</div>`;
 };
-// qualifier games: played ones first (newest last as entered), then scheduled
+// qualifier games, newest on top: scheduled (latest date first), then playing now, then played (newest first).
+// Keep QG in date order within scheduled and within played games.
 const ql=document.getElementById('qlist');
-if(ql){const done=QGs.filter(m=>m[2]),open=QGs.filter(m=>!m[2]);ql.innerHTML=QGs.length?[...open,...done].map(card).join(''):Array(3).fill(['_','_','','Not scheduled yet']).map(card).join('')}
+if(ql){const done=QGs.filter(m=>m[2]),live=QGs.filter(m=>!m[2]&&m[3]&&m[3][0]==='!'),open=QGs.filter(m=>!m[2]&&!(m[3]&&m[3][0]==='!'));ql.innerHTML=QGs.length?[...open.slice().reverse(),...live,...done.slice().reverse()].map(card).join(''):Array(3).fill(['_','_','','Not scheduled yet']).map(card).join('')}
 // round detail: qualifier rounds first, then main event rounds
 const sel=document.getElementById('rsel'),list=document.getElementById('rlist');
 const ALL=R.map((ms,i)=>({lab:L.round+' '+(i+1),ms}));

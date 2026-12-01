@@ -28,6 +28,7 @@ const S=[
 ];
 
 // Open Qualifier, 1–7 December: every game as [teamA, teamB, winner or '', status].
+// Game in progress: start the status with '!', e.g. '!Tue, Dec 1 · 7:45 PM UTC' (shows "Playing now").
 // Optional 5th entry: line-up for this game, e.g. {j:['M3ll3x','Fuziorak']} (otherwise all team players are shown; use {} to skip).
 // Optional 6th entry: a short note shown under the game, e.g. how it was won.
 // Scheduled game: winner '' and a date as status, e.g. ['a','b','','Tue 3 Dec, 19:00 CET']. Played game: ['a','b','a'].
@@ -36,9 +37,13 @@ const QCUT=10;
 // Places right below the cut that may still advance as Wildcards (Style Points, organizer decides).
 const QWC=2;
 const QG=[
- ['f','m','','Wed, Dec 2 · 6:15 PM GMT-6 (Thu, Dec 3 · 12:15 AM UTC)'],
+ ['a','g','','!Tue, Dec 1 · 7:45 PM UTC'],
+ ['f','m','','Wed, Dec 2 · 6:15 PM GMT-6 (Thu, Dec 3 · 12:15 AM UTC, midnight)'],
  ['j','k','','Thu, Dec 3 · 1:00 PM UTC',{j:['M3ll3x','Fuziorak']}],
- ['j','g','g','Tue, Dec 1 · 5:15 PM CET',{j:['M3ll3x','peppi']},"Finished by an Ork boss 2v1 rush on M3ll3x's city."]
+ ['i','h','','Sun, Dec 6 · 5:00 PM UTC'],
+ ['j','g','g','Tue, Dec 1 · 4:15 PM UTC · Turn 27',{j:['M3ll3x','peppi']},"Finished by an Ork boss 2v1 rush on M3ll3x's city."],
+ ['j','g','g','Tue, Dec 1 · 5:30 PM UTC · Turn 38',{j:['M3ll3x','peppi']},'Da Boss Again'],
+ ['h','i','h','Tue, Dec 1 · 7:30 PM UTC',{},'Double Production Opener > Double Crane']
 ];
 
 // Main Event rounds: one array per round, each match [teamA, teamB, winner or '', status]
