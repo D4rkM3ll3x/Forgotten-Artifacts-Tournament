@@ -91,7 +91,7 @@ if(document.getElementById('qstand')){
   const p=played(k),on=act(k);
   if(on&&key(k)!==qp){qr=i+1;qp=key(k)}
   const st=!on?['',L.qNoGame]:tieKey&&key(k)===tieKey?[' live',L.qTie]:i<QC?[' in',L.qIn]:i<QC+QW?[' wc',L.qWc]:[' out',L.qOut];
-  const row=`<tr class="${i<QC&&on?'qin':''}"><td class="rk">${on?qr:'–'}</td><td><span class="tm">${nm(k)}</span>${liveT.has(k)?`<span class="fx">${L.playing}</span>`:''}</td><td class="n hm">${p}</td><td class="n">${Q.rec[k][0]}</td><td class="n">${Q.rec[k][1]}</td><td><span class="chip${st[0]}">${st[1]}</span></td></tr>`;
+  const row=`<tr class="${i<QC&&on?'qin':''}"><td class="rk">${on?qr:'–'}</td><td><span class="tm">${nm(k)}</span><span class="fx">${esc(T[k].p.map(x=>x[0]).join(' · '))}${liveT.has(k)?` · ${L.playing}`:''}</span></td><td class="n hm">${p}</td><td class="n">${Q.rec[k][0]}</td><td class="n">${Q.rec[k][1]}</td><td><span class="chip${st[0]}">${st[1]}</span></td></tr>`;
   return row+(anyQ&&i===QC-1&&qs.length>QC?`<tr class="cutrow"><td colspan="6"><span>${L.qCutLine(QC)}</span></td></tr>`:'')+(anyQ&&QW&&i===QC+QW-1&&qs.length>QC+QW?`<tr class="cutrow wc"><td colspan="6"><span>${L.qWcLine(QC+1,QC+QW)}</span></td></tr>`:'');
  }).join('');
 }
