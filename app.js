@@ -96,16 +96,21 @@ if(document.getElementById('qstand')){
  }).join('');
 }
 // one match card: [teamA, teamB, winner or '', status]
-const card=m=>{
+const card=(m,no)=>{
  const done=!!m[2],side=(k,c)=>`<div class="side ${c}${done&&m[2]!==k?' lose':''}"><span class="ab">${L.team} ${c.toUpperCase()}</span><h5>${nm(k)}${done?`<span class="res ${m[2]===k?'W':'L'}">${m[2]===k?'W':'L'}</span>`:''}</h5><p>${esc(pl(k,m[4]&&m[4][k]))}</p></div>`;
  const notS=!m[3]||m[3]==='Not scheduled yet',now=!!m[3]&&m[3][0]==='!';
  const mid=done?`<div class="mid"><div class="score">${m[2]===m[0]?'1 – 0':'0 – 1'}</div>${m[3]&&!notS?`<span class="st">${esc(m[3])}</span>`:''}<span class="chip">${L.played}</span></div>`:`<div class="mid"><div class="score">vs</div><span class="st">${esc(stTxt((m[3]||'Not scheduled yet').replace(/^!/,'')))}</span><span class="chip${notS?'':' live'}">${notS?L.open:now?L.playing:L.scheduled}</span></div>`;
- return `<div class="match">${side(m[0],'a')}${mid}${side(m[1],'b')}${m[5]?`<p class="mnote">${esc(m[5])}</p>`:''}</div>`;
+ return `<div class="match${no?' num':''}">${no?`<span class="mno" aria-label="Game ${no}">${no}</span>`:''}${side(m[0],'a')}${mid}${side(m[1],'b')}${m[5]?`<p class="mnote">${esc(m[5])}</p>`:''}</div>`;
 };
 // qualifier games, newest on top: scheduled (latest date first), then playing now, then played (newest first).
 // Keep QG in date order within scheduled and within played games.
 const ql=document.getElementById('qlist');
-if(ql){const done=QGs.filter(m=>m[2]),live=QGs.filter(m=>!m[2]&&m[3]&&m[3][0]==='!'),open=QGs.filter(m=>!m[2]&&!(m[3]&&m[3][0]==='!'));ql.innerHTML=QGs.length?[...open.slice().reverse(),...live,...done.slice().reverse()].map(card).join(''):Array(3).fill(['_','_','','Not scheduled yet']).map(card).join('')}
+if(ql){
+ const done=QGs.filter(m=>m[2]),live=QGs.filter(m=>!m[2]&&m[3]&&m[3][0]==='!'),open=QGs.filter(m=>!m[2]&&!(m[3]&&m[3][0]==='!'));
+ // games are numbered in the order they were (or will be) played: #1 is the first game
+ const no=new Map([...done,...live,...open].map((m,i)=>[m,i+1]));
+ ql.innerHTML=QGs.length?[...open.slice().reverse(),...live,...done.slice().reverse()].map(m=>card(m,no.get(m))).join(''):Array(3).fill(['_','_','','Not scheduled yet']).map(m=>card(m)).join('');
+}
 // round detail: qualifier rounds first, then main event rounds
 const sel=document.getElementById('rsel'),list=document.getElementById('rlist');
 const ALL=R.map((ms,i)=>({lab:L.round+' '+(i+1),ms}));
@@ -113,7 +118,7 @@ let cur=ALL.findIndex(r=>!r.ms.length||r.ms.some(m=>!m[2]));if(cur<0)cur=ALL.len
 const drawR=()=>{
  sel.innerHTML=ALL.map((r,i)=>`<button type="button" id="rbtn${i+1}" aria-pressed="${i===cur}" data-r="${i}">${r.lab}</button>`).join('');
  const ms=ALL[cur].ms;
- list.innerHTML=ms.length?ms.map(card).join(''):`<div class="empty">${L.pairPrev}</div>`;
+ list.innerHTML=ms.length?ms.map(m=>card(m)).join(''):`<div class="empty">${L.pairPrev}</div>`;
 };
 sel.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=+b.dataset.r;drawR()});
 drawR();
