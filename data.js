@@ -37,8 +37,6 @@ const QCUT=10;
 // Places right below the cut that may still advance as Wildcards (Style Points, organizer decides).
 const QWC=2;
 const QG=[
- ['i','h','','Sun, Dec 6 · 5:00 PM UTC'],
- ['l','b','','Sun, Dec 6 · 5:00 PM UTC'],
  ['j','g','g','Tue, Dec 1 · 4:15 PM UTC · Turn 27',{j:['M3ll3x','peppi']},"Finished by an Ork boss 2v1 rush on M3ll3x's city."],
  ['j','g','g','Tue, Dec 1 · 5:30 PM UTC · Turn 38',{j:['M3ll3x','peppi']},'Da Boss Again'],
  ['h','i','h','Tue, Dec 1 · 7:30 PM UTC',{},'Double Production Opener > Double Crane'],
@@ -46,7 +44,10 @@ const QG=[
  ['f','m','f','Wed, Dec 2 · 6:15 PM GMT-6 (Thu, Dec 3 · 12:15 AM UTC, midnight)',{},"It's not over until it's over, mate"],
  ['j','k','j','Thu, Dec 3 · 1:00 PM UTC · Turn 57',{j:['M3ll3x','Fuziorak']},'Wyched to death'],
  ['l','c','l','Fri, Dec 4 · 10:00 PM UTC · Turn 34',{},'Axed Warboss finds a Pathcutter'],
- ['e','b','e','Sun, Dec 6',{},'You can run, but you cannot hide']
+ ['e','b','e','Sun, Dec 6',{},'You can run, but you cannot hide'],
+ ['i','h','h','Sun, Dec 6 · 5:00 PM UTC',{},'8 Books, 3 Cranes... and planes'],
+ ['l','b','b','Sun, Dec 6 · 5:00 PM UTC',{},'Devastating food issues'],
+ ['j','n','j','Sun, Dec 6 · 6:00 PM UTC',{j:['peppi','Fuziorak']},'Flayed and repented']
 ];
 
 // Main Event rounds: one array per round, each match [teamA, teamB, winner or '', status]
