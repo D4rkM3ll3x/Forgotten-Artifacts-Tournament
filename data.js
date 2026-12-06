@@ -38,6 +38,7 @@ const QCUT=10;
 const QWC=2;
 const QG=[
  ['i','h','','Sun, Dec 6 · 5:00 PM UTC'],
+ ['l','b','','Sun, Dec 6 · 5:00 PM UTC'],
  ['j','g','g','Tue, Dec 1 · 4:15 PM UTC · Turn 27',{j:['M3ll3x','peppi']},"Finished by an Ork boss 2v1 rush on M3ll3x's city."],
  ['j','g','g','Tue, Dec 1 · 5:30 PM UTC · Turn 38',{j:['M3ll3x','peppi']},'Da Boss Again'],
  ['h','i','h','Tue, Dec 1 · 7:30 PM UTC',{},'Double Production Opener > Double Crane'],
