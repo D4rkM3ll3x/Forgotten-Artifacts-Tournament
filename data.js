@@ -44,7 +44,8 @@ const QG=[
  ['a','g','a','Tue, Dec 1 · 7:45 PM UTC',{},'A scan, a Basilisk and a Seeker Missile go into a bar'],
  ['f','m','f','Wed, Dec 2 · 6:15 PM GMT-6 (Thu, Dec 3 · 12:15 AM UTC, midnight)',{},"It's not over until it's over, mate"],
  ['j','k','j','Thu, Dec 3 · 1:00 PM UTC · Turn 57',{j:['M3ll3x','Fuziorak']},'Wyched to death'],
- ['l','c','l','Fri, Dec 4 · 10:00 PM UTC · Turn 34',{},'Axed Warboss finds a Pathcutter']
+ ['l','c','l','Fri, Dec 4 · 10:00 PM UTC · Turn 34',{},'Axed Warboss finds a Pathcutter'],
+ ['e','b','e','Sun, Dec 6',{},'You can run, but you cannot hide']
 ];
 
 // Main Event rounds: one array per round, each match [teamA, teamB, winner or '', status]
