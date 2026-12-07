@@ -161,6 +161,18 @@ footer{padding:8mm 4mm}
 .match.num{position:relative;padding-left:58px}
 .mno{position:absolute;left:0;top:0;bottom:0;width:44px;display:flex;align-items:center;justify-content:center;border-right:1px solid var(--edge);font:600 16px/1 Cinzel,Forum,serif;color:var(--mute)}
 .mno::before{content:"#";font-size:12px;margin-right:1px;opacity:.7}
+.mainteams{margin:0 0 18px}
+.mainteams ul{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.mainteams li{margin:0;border:1px solid var(--edge);background:var(--box);border-radius:999px;padding:4px 12px;font-size:14px;color:var(--head)}
+h2 .chip{vertical-align:middle;font-size:12px;margin-left:8px}
+/* blue accent on Brackets & Matches, matching the team names on the Teams page */
+#v-matches .side h5{color:var(--steel)}
+#v-matches .rcol h4{color:var(--steel)}
+#v-matches .mainteams li{border-color:var(--steel);color:var(--steel)}
+#v-matches .rsel button[aria-pressed=true]{background:var(--steel);border-color:var(--steel);color:#10151c}
+.rcol .empty+.grpb{margin-top:14px}
+#v-matches .mainteams li.wc{color:var(--ink)}
+#v-matches .wcq{color:var(--ink)}
 .mnote{grid-column:1/-1;margin:2px 0 0;padding-top:10px;border-top:1px solid var(--edge);text-align:center;font-style:italic;font-size:15px;color:var(--ink)}
 .mid .score{font:700 22px/1 Cinzel,Forum,serif;color:var(--head)}
 .mid .st{display:block;margin-top:6px;font-size:13px;color:var(--mute)}
@@ -449,16 +461,10 @@ aside nav a:hover,aside nav a:focus-visible{border-left-color:var(--steel) !impo
   <h1>Сетка и матчи</h1>
  </div></header>
  <main class="wrapc">
-  <section id="qualifier">
-   <h2>Открытая квалификация</h2>
-   <p><b>1–7 декабря.</b> Сыграйте одну или несколько игр с турнирным модом против любых зарегистрированных команд. Каждая команда должна сыграть хотя бы одну игру. 10 лучших команд проходят в основной этап, см. таблицу отбора в разделе <a href="#scoreboard">Результаты</a>.</p>
-   <p><b>Примечание:</b> этот этап также задуман как тренировка перед основным этапом, поэтому игрокам рекомендуется сыграть как можно больше игр.</p>
-   <div id="qlist"></div>
-   <p class="ver">Сообщайте о каждой отборочной игре со скриншотом финального экрана в ветке Forgotten Artifacts Tournament в Discord.</p>
-  </section>
   <section>
    <h2>Основной этап · швейцарская сетка</h2>
    <p>Каждая колонка – один раунд. Команды сгруппированы по результату до раунда и играют с соперником из той же группы.</p>
+   <div class="mainteams" id="mainteams"></div>
    <div class="swiss" id="swiss"></div>
   </section>
   <section>
@@ -467,27 +473,22 @@ aside nav a:hover,aside nav a:focus-visible{border-left-color:var(--steel) !impo
    <div id="rlist"></div>
    <p class="ver">Результаты сообщаются со скриншотом финального экрана в ветке Forgotten Artifacts Tournament в Discord.</p>
   </section>
+  <section id="qualifier">
+   <h2>Открытая квалификация</h2>
+   <p><b>1–7 декабря.</b> Сыграйте одну или несколько игр с турнирным модом против любых зарегистрированных команд. Каждая команда должна сыграть хотя бы одну игру. 10 лучших команд проходят в основной этап, см. таблицу отбора в разделе <a href="#scoreboard">Результаты</a>.</p>
+   <p><b>Примечание:</b> этот этап также задуман как тренировка перед основным этапом, поэтому игрокам рекомендуется сыграть как можно больше игр.</p>
+   <div id="qlist"></div>
+   <p class="ver">Сообщайте о каждой отборочной игре со скриншотом финального экрана в ветке Forgotten Artifacts Tournament в Discord.</p>
+  </section>
  </main>
 </div>
 
 <div class="view" id="v-scoreboard" hidden>
  <header><div class="wrapc">
   <h1>Таблица результатов</h1>
-  <p class="lead">Отбор, положение команд в основном этапе и очки стиля</p>
-  <p class="sample">Обновляется после каждого сообщённого результата</p>
+  <p class="sample" id="melive">Основной этап идёт</p>
  </div></header>
  <main class="wrapc">
-  <section id="qstandings">
-   <h2>Открытая квалификация</h2>
-   <p>В основной этап проходят <span id="qcut"></span> лучших из <span id="qcount"></span> команд. В случаях ничьих за последние места решение принимает организатор. Места 11 и 12 ещё могут пройти по вайлдкарду.</p>
-   <div class="qwrap">
-    <div class="tbl scroll"><table class="board qboard">
-     <thead><tr><th>#</th><th>Команда</th><th class="n hm">Игры</th><th class="n">В</th><th class="n">П</th><th>Статус</th></tr></thead>
-     <tbody id="qstand"></tbody>
-    </table></div>
-    <p class="ver">Места по числу побед, затем по меньшему числу поражений.</p>
-   </div>
-  </section>
   <div class="boards">
    <section>
     <h2>Положение команд</h2>
@@ -504,6 +505,17 @@ aside nav a:hover,aside nav a:focus-visible{border-left-color:var(--steel) !impo
     <div class="box throne"><span><svg class="ic" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 21l-1-10 5.5 4L16 8l3.5 7 5.5-4-1 10z M8 24h16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg></span><p style="margin:0">Команда с наибольшим числом очков стиля будет увековечена рядом с победителем на Золотом Троне Гладиуса.</p></div>
    </section>
   </div>
+  <section id="qstandings">
+   <h2>Открытая квалификация</h2>
+   <p>В основной этап проходят <span id="qcut"></span> лучших из <span id="qcount"></span> команд. В случаях ничьих за последние места решение принимает организатор. Места 11 и 12 ещё могут пройти по вайлдкарду.</p>
+   <div class="qwrap">
+    <div class="tbl scroll"><table class="board qboard">
+     <thead><tr><th>#</th><th>Команда</th><th class="n hm">Игры</th><th class="n">В</th><th class="n">П</th><th>Статус</th></tr></thead>
+     <tbody id="qstand"></tbody>
+    </table></div>
+    <p class="ver">Места по числу побед, затем по меньшему числу поражений.</p>
+   </div>
+  </section>
  </main>
 </div>
 
