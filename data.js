@@ -63,7 +63,7 @@ const QG=[
 // Status 'Not scheduled yet' is translated automatically; any other text (e.g. a date) is shown as written.
 const R=[
  // Round 1
- [['e','a','','Sat, Dec 12 · 10:00 AM UTC'],['h','g','','Not scheduled yet'],['l','j','','Fri, Dec 11 · 7:00 PM UTC'],['k','c','','Fri, Dec 11 · 5:00 PM UTC'],['f','b','','Sun, Dec 13 · 5:00 PM UTC'],['i','n','','Sat, Dec 12 · 8:30 AM UTC']],
+ [['e','a','','Sat, Dec 12 · 5:00 PM UTC'],['h','g','','Not scheduled yet'],['l','j','','Mon, Dec 14 · 7:00 PM UTC'],['k','c','c','Fri, Dec 11 · 5:00 PM UTC',{c:['Why','BlackCanario']},'Burn it Baby'],['f','b','','Sun, Dec 13 · 5:00 PM UTC'],['i','n','','Sat, Dec 12 · 8:30 AM UTC']],
  [],[],[],[]
 ];
 
