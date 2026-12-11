@@ -17,10 +17,7 @@ const T={
  l:{n:'Armageddon Relics',p:[['snori','Astra Militarum','snori'],['Шрек','Orks','shefunkmyfetus']]},
  m:{n:'GL4L',p:[['Sanyos','Space Marines','sanyos7768'],['Slickback','Necrons','.patohitler']]},
  n:{n:'Ultrarabbis',p:[['dirolka','Adeptus Mechanicus','dirolka5361'],['Кощькц','Chaos Space Marines','merzota14_79828']]}
-,
- // Wildcard teams, not revealed yet: shown as "?" in the Main Event. Replace x1/x2 in R and WCS with the real team keys to reveal them.
- x1:{n:'?',p:[],wcard:1},
- x2:{n:'?',p:[],wcard:1}
+
 };
 
 // Solo players without a team: [in-game name, faction, Discord, note]
@@ -44,8 +41,9 @@ const QWC=2;
 const QDONE=true;
 // Teams in the Main Event (decided by the organizer after the qualifier, ties included).
 const MAIN=['h','g','j','a','f','e','l','b','k','c'];
-// Wildcard places in the Main Event (shown as highlighted "Wildcard" bubbles until revealed).
-const WCS=['x1','x2'];
+// Number of wildcard places in the Main Event. The wildcard teams change from round to round (chosen by the organizer),
+// so the overview only shows "Wildcard" bubbles; the wildcard game itself is entered in R like any other game.
+const WCS=2;
 const QG=[
  ['j','g','g','Tue, Dec 1 · 4:15 PM UTC · Turn 27',{j:['M3ll3x','peppi']},"Finished by an Ork boss 2v1 rush on M3ll3x's city."],
  ['j','g','g','Tue, Dec 1 · 5:30 PM UTC · Turn 38',{j:['M3ll3x','peppi']},'Da Boss Again'],
@@ -65,7 +63,7 @@ const QG=[
 // Status 'Not scheduled yet' is translated automatically; any other text (e.g. a date) is shown as written.
 const R=[
  // Round 1
- [['e','a','','Not scheduled yet'],['h','g','','Not scheduled yet'],['l','j','','Not scheduled yet'],['k','c','','Fri, Dec 11 · 5:00 PM UTC'],['f','b','','Sun, Dec 13 · 5:00 PM UTC'],['x1','x2','','Not scheduled yet']],
+ [['e','a','','Sat, Dec 12 · 10:00 AM UTC'],['h','g','','Not scheduled yet'],['l','j','','Fri, Dec 11 · 7:00 PM UTC'],['k','c','','Fri, Dec 11 · 5:00 PM UTC'],['f','b','','Sun, Dec 13 · 5:00 PM UTC'],['i','n','','Sat, Dec 12 · 8:30 AM UTC']],
  [],[],[],[]
 ];
 

@@ -174,6 +174,12 @@ h2 .chip{vertical-align:middle;font-size:12px;margin-left:8px}
 #v-matches .mainteams li.wc{color:var(--ink)}
 #v-matches .wcq{color:var(--ink)}
 .ovh{margin:40px 0 14px}
+/* wildcard games: separate from the ranking, only for Style Points */
+.match.wcm{border-style:dashed;background:transparent}
+.mno.wcn{font-size:12px;letter-spacing:.04em}
+.mno.wcn::before{content:none}
+.wctag{display:block;font-size:12px;color:var(--mute);margin-bottom:4px}
+.grpb.wc .mini{border-style:dashed;background:transparent}
 .mnote{grid-column:1/-1;margin:2px 0 0;padding-top:10px;border-top:1px solid var(--edge);text-align:center;font-style:italic;font-size:15px;color:var(--ink)}
 .mid .score{font:700 22px/1 Cinzel,Forum,serif;color:var(--head)}
 .mid .st{display:block;margin-top:6px;font-size:13px;color:var(--mute)}
@@ -506,7 +512,7 @@ aside nav a:hover,aside nav a:focus-visible{border-left-color:var(--steel) !impo
   </div>
   <section id="qstandings">
    <h2>Открытая квалификация</h2>
-   <p>В основной этап проходят <span id="qcut"></span> лучших из <span id="qcount"></span> команд. В случаях ничьих за последние места решение принимает организатор. Места 11 и 12 ещё могут пройти по вайлдкарду.</p>
+   <p>В основной этап проходят <span id="qcut"></span> лучших из <span id="qcount"></span> команд. В случаях ничьих за последние места решение принимает организатор.</p>
    <div class="qwrap">
     <div class="tbl scroll"><table class="board qboard">
      <thead><tr><th>#</th><th>Команда</th><th class="n hm">Игры</th><th class="n">В</th><th class="n">П</th><th>Статус</th></tr></thead>
