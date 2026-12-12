@@ -68,4 +68,7 @@ const R=[
 ];
 
 // Style Points, highest first: [team key, points, reason]
-const SP=[];
+const SP=[
+ ['i',45,'40 for stealing back their Castellan, 5 for a naming convention that made the commentators laugh'],
+ ['n',25,'25 for stealing a Castellan']
+];
