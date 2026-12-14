@@ -63,7 +63,7 @@ const QG=[
 // Status 'Not scheduled yet' is translated automatically; any other text (e.g. a date) is shown as written.
 const R=[
  // Round 1
- [['e','a','a','Sat, Dec 12 · 5:00 PM UTC',{},'Backdoor action'],['h','g','','Not scheduled yet'],['l','j','','Mon, Dec 14 · 7:00 PM UTC'],['k','c','c','Fri, Dec 11 · 5:00 PM UTC',{c:['Why','BlackCanario']},'Burn it Baby'],['f','b','b','Sun, Dec 13 · 5:00 PM UTC',{},'How a 2v2 turned into a 1v1'],['i','n','i','Sat, Dec 12 · 8:30 AM UTC',{},'4 Books and affordable Intelligence']],
+ [['e','a','a','Sat, Dec 12 · 5:00 PM UTC',{},'Backdoor action'],['h','g','','Not scheduled yet'],['l','j','','Mon, Dec 14 · 7:00 PM UTC'],['k','c','c','Fri, Dec 11 · 5:00 PM UTC',{c:['Why','BlackCanario']},'Burn it Baby'],['f','b','b','Sun, Dec 13 · 5:00 PM UTC',{},'How to turn a 2v2 into a 1v1'],['i','n','i','Sat, Dec 12 · 8:30 AM UTC',{},'4 Books and affordable Intelligence']],
  [],[],[],[]
 ];
 
@@ -73,5 +73,5 @@ const SP=[
  ['i',45,'40 for stealing back their Castellan, 5 for a naming convention that made the commentators laugh'],
  ['e',30,'30 for backdooring Exarsist and killing a city'],
  ['n',25,'25 for stealing a Castellan'],
- ['f',5,'5 for a Genestealer and Immolator counter-attack that earned a compliment from the commentators']
+ ['f',5,'5 for being able to get a compliment out of Thentox']
 ];
