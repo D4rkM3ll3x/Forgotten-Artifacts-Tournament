@@ -62,7 +62,7 @@ const WC=typeof WCS==='number'?WCS:0;
 const isWc=m=>MN.length>0&&!T[m[0]].ph&&!MN.includes(m[0])&&!MN.includes(m[1]);
 const rec=M.rec,form=M.form;
 // registered teams and solo players
-const real=Object.keys(T).filter(k=>!T[k].ph&&!T[k].wcard);
+const real=Object.keys(T).filter(k=>!T[k].ph&&!T[k].wcard&&!T[k].adhoc);
 document.getElementById('teams').innerHTML=real.slice().sort((x,y)=>T[x].n.localeCompare(T[y].n)).map(k=>`<div class="box tcard"><h4>${nm(k)}</h4><ul class="pl">${T[k].p.map(x=>`<li><span class="pn">${esc(x[0])}</span><span class="pf">${optF(x[1])}</span><span class="pd">${L.discord}: ${opt(x[2])}</span></li>`).join('')}</ul></div>`).join('');
 document.getElementById('tcount').textContent=real.length;
 document.getElementById('scount').textContent=S.length;
@@ -80,8 +80,10 @@ const swiss=(rounds,before,lab)=>rounds.map((ms,i)=>{
   return `<div class="rcol"><h4>${lab} ${i+1}<small>${status}</small></h4><div class="empty">${L.pairPrev}</div>${recs.map(r=>grp(r,i===1?pair:1)).join('')}${wcN?grp(L.wildcard,wcN).replace('class="grpb"','class="grpb wc"'):''}</div>`;
  }
  if(!ms.length)return `<div class="rcol"><h4>${lab} ${i+1}<small>${status}</small></h4><div class="empty">${L.pairPrev}</div></div>`;
- const g={};ms.forEach(m=>{const r=rounds===R&&isWc(m)?'WC':before[i][m[0]].join('–');(g[r]=g[r]||[]).push(m)});
- const keys=Object.keys(g).sort((x,y)=>(x==='WC')-(y==='WC')||(+y.split('–')[0]-+y.split('–')[1])-(+x.split('–')[0]-+x.split('–')[1]));
+ // group by record; a game between two different records gets its own group ("1–0 / 0–1") placed between them
+ const sc=r=>r.split(' / ').reduce((s,x)=>s+(+x.split('–')[0]-+x.split('–')[1]),0)/r.split(' / ').length;
+ const g={};ms.forEach(m=>{let r;if(rounds===R&&isWc(m))r='WC';else{const a=before[i][m[0]].join('–'),b=before[i][m[1]].join('–');r=a===b?a:[a,b].sort((x,y)=>sc(y)-sc(x)).join(' / ')}(g[r]=g[r]||[]).push(m)});
+ const keys=Object.keys(g).sort((x,y)=>(x==='WC')-(y==='WC')||sc(y)-sc(x));
  return `<div class="rcol"><h4>${lab} ${i+1}<small>${status}</small></h4>`+keys.map(r=>`<div class="grpb${r==='WC'?' wc':''}"><p class="lab">${r==='WC'?L.wildcard:r}</p>`+g[r].map(m=>{
   const row=(k,ab)=>`<div class="${m[2]?(m[2]===k?'w':'l'):''}"><span><span class="abm">${ab}</span>${T[k].ph?'<span class="tbdn">'+L.tbd+'</span>':nm(k)}</span><span class="r">${m[2]?(m[2]===k?'W':'L'):''}</span></div>`;
   return `<div class="mini${m[2]?'':' open'}">${row(m[0],'A')}${row(m[1],'B')}</div>`}).join('')+'</div>').join('')+'</div>';

@@ -16,7 +16,9 @@ const T={
  k:{n:'T36 Planes or GG',p:[['Nitro','Drukhari','koji._.'],['Graffy','Adeptus Mechanicus','Thegraffy']]},
  l:{n:'Armageddon Relics',p:[['snori','Astra Militarum','snori'],['Шрек','Orks','shefunkmyfetus']]},
  m:{n:'GL4L',p:[['Sanyos','Space Marines','sanyos7768'],['Slickback','Necrons','.patohitler']]},
- n:{n:'Ultrarabbis',p:[['dirolka','Adeptus Mechanicus','dirolka5361'],['Кощькц','Chaos Space Marines','merzota14_79828']]}
+ n:{n:'Ultrarabbis',p:[['dirolka','Adeptus Mechanicus','dirolka5361'],['Кощькц','Chaos Space Marines','merzota14_79828']]},
+ // Line-up for a single wildcard game only, not a registered team (adhoc: not shown on the Teams page or in the qualifier)
+ o:{n:'Random Moves',p:[['OldManSart','Craftworld Aeldari','sart_rts'],['mefisto',"T'au",'mrhardcoree']],adhoc:1}
 
 };
 
@@ -63,8 +65,10 @@ const QG=[
 // Status 'Not scheduled yet' is translated automatically; any other text (e.g. a date) is shown as written.
 const R=[
  // Round 1
- [['e','a','a','Sat, Dec 12 · 5:00 PM UTC',{},'Backdoor action'],['h','g','','Not scheduled yet'],['l','j','','Mon, Dec 14 · 7:00 PM UTC'],['k','c','c','Fri, Dec 11 · 5:00 PM UTC',{c:['Why','BlackCanario']},'Burn it Baby'],['f','b','b','Sun, Dec 13 · 5:00 PM UTC',{},'How to turn a 2v2 into a 1v1'],['i','n','i','Sat, Dec 12 · 8:30 AM UTC',{},'4 Books and affordable Intelligence']],
- [],[],[],[]
+ [['e','a','a','Sat, Dec 12 · 5:00 PM UTC',{},'Backdoor action'],['h','g','g','Mon, Dec 14 · 6:00 PM UTC',{},'Last minute action'],['l','j','j','Mon, Dec 14 · 7:00 PM UTC',{j:['M3ll3x','Fuziorak']},'MVBeeees'],['k','c','c','Fri, Dec 11 · 5:00 PM UTC',{c:['Why','BlackCanario']},'Burn it Baby'],['f','b','b','Sun, Dec 13 · 5:00 PM UTC',{},'How to turn a 2v2 into a 1v1'],['i','n','i','Sat, Dec 12 · 8:30 AM UTC',{},'4 Books and affordable Intelligence']],
+ // Round 2
+ [['c','a','','Not scheduled yet'],['b','g','','Not scheduled yet'],['h','j','','Not scheduled yet'],['l','e','','Not scheduled yet'],['f','k','','Not scheduled yet'],['i','o','','Not scheduled yet']],
+ [],[],[]
 ];
 
 // Style Points, highest first: [team key, points, reason]
