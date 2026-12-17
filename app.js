@@ -146,7 +146,7 @@ sel.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return
 drawR();
 // qualified teams above the main event bracket
 const mt=document.getElementById('mainteams');
-if(mt&&MN.length)mt.innerHTML=`<p class="lab">${L.qualified} (${MN.length+WC})</p><ul>${MN.slice().sort((x,y)=>T[x].n.localeCompare(T[y].n)).map(k=>`<li>${esc(T[k].n)}</li>`).join('')}${`<li class="wc">${L.wildcard}</li>`.repeat(WC)}</ul>`;
+if(mt&&MN.length)mt.innerHTML=`<p class="lab">${L.qualified} (${MN.length})</p><ul>${MN.slice().sort((x,y)=>T[x].n.localeCompare(T[y].n)).map(k=>`<li>${esc(T[k].n)}</li>`).join('')}${`<li class="wc">${L.wildcard}</li>`.repeat(WC)}</ul>`;
 if(typeof QDONE!=='undefined'&&QDONE)document.querySelectorAll('#qualifier h2,#qstandings h2').forEach(h=>h.insertAdjacentHTML('beforeend',` <span class="chip">${L.completed}</span>`));
 // current main event round next to the "live" note on the scoreboard
 const ml=document.getElementById('melive');
