@@ -67,7 +67,7 @@ const R=[
  // Round 1
  [['e','a','a','Sat, Dec 12 · 5:00 PM UTC',{},'Backdoor action'],['h','g','g','Mon, Dec 14 · 6:00 PM UTC',{},'Last minute action'],['l','j','j','Mon, Dec 14 · 7:00 PM UTC',{j:['M3ll3x','Fuziorak']},'MVBeeees'],['k','c','c','Fri, Dec 11 · 5:00 PM UTC',{c:['Why','BlackCanario']},'Burn it Baby'],['f','b','b','Sun, Dec 13 · 5:00 PM UTC',{},'How to turn a 2v2 into a 1v1'],['i','n','i','Sat, Dec 12 · 8:30 AM UTC',{},'4 Books and affordable Intelligence']],
  // Round 2
- [['c','a','','Not scheduled yet'],['b','g','','Not scheduled yet'],['h','j','','Not scheduled yet'],['l','e','','Not scheduled yet'],['f','k','','Not scheduled yet'],['i','o','','Not scheduled yet']],
+ [['c','a','','Not scheduled yet'],['b','g','g','Wed, Dec 16 · 4:00 PM UTC',{},'If in doubt, pull out'],['h','j','','Tue, Dec 22 · 6:00 PM UTC',{j:['M3ll3x','peppi']}],['l','e','','Not scheduled yet'],['f','k','','Not scheduled yet'],['i','o','','Not scheduled yet']],
  [],[],[]
 ];
 
@@ -77,5 +77,6 @@ const SP=[
  ['i',45,'40 for stealing back their Castellan, 5 for a naming convention that made the commentators laugh'],
  ['e',30,'30 for backdooring Exarsist and killing a city'],
  ['n',25,'25 for stealing a Castellan'],
- ['f',5,'5 for being able to get a compliment out of Thentox']
+ ['f',5,'5 for being able to get a compliment out of Thentox'],
+ ['g',5,'5 for a Warboss who survived. Either very lucky or very skilled?']
 ];
