@@ -67,7 +67,7 @@ const R=[
  // Round 1
  [['e','a','a','Sat, Dec 12 · 5:00 PM UTC',{},'Backdoor action'],['h','g','g','Mon, Dec 14 · 6:00 PM UTC',{},'Last minute action'],['l','j','j','Mon, Dec 14 · 7:00 PM UTC',{j:['M3ll3x','Fuziorak']},'MVBeeees'],['k','c','c','Fri, Dec 11 · 5:00 PM UTC',{c:['Why','BlackCanario']},'Burn it Baby'],['f','b','b','Sun, Dec 13 · 5:00 PM UTC',{},'How to turn a 2v2 into a 1v1'],['i','n','i','Sat, Dec 12 · 8:30 AM UTC',{},'4 Books and affordable Intelligence']],
  // Round 2
- [['c','a','','Sun, Dec 20 · 5:00 PM UTC'],['b','g','g','Wed, Dec 16 · 4:00 PM UTC',{},'If in doubt, pull out'],['h','j','','Tue, Dec 22 · 6:00 PM UTC',{j:['M3ll3x','peppi']}],['l','e','','Fri, Dec 18 · 5:00 PM UTC'],['f','k','','Sat, Dec 19 · 2:00 PM UTC'],['i','o','','Sat, Dec 19 · 10:00 AM UTC']],
+ [['c','a','','Sun, Dec 20 · 5:00 PM UTC'],['b','g','g','Wed, Dec 16 · 4:00 PM UTC',{},'If in doubt, pull out'],['h','j','','Tue, Dec 22 · 6:00 PM UTC',{j:['M3ll3x','peppi']}],['l','e','e','Fri, Dec 18 · 5:00 PM UTC',{},'Technical forfeit by Armageddon Relics'],['f','k','','Sat, Dec 19 · 2:00 PM UTC'],['i','o','','Sat, Dec 19 · 10:00 AM UTC']],
  [],[],[]
 ];
 
