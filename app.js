@@ -6,7 +6,7 @@ const L={
  en:{
   tbd:'TBD',notSched:'Not scheduled yet',round:'Round',
   pairLater:'Pairings follow',qNoGame:'No game yet',qIn:'Main Event',qOut:'Out',qTie:'Tie',qCutLine:n=>'Top '+n+' advance to the Main Event',qQual:'Qualified',qWc:'Wildcard?',qWcLine:(x,y)=>'Places '+x+'–'+y+': potential Wildcards',qEmpty:'No qualifier games yet. Scheduled and played games appear here.',awaiting:'Awaiting teams',completed:'Completed',inProgress:'In progress',
-  team:'Team',played:'Played',wildcard:'Wildcard',wcGame:'Wildcard match · Style Points only',qualified:'Qualified for the Main Event',playing:'Playing now',open:'Open',scheduled:'Scheduled',
+  team:'Team',played:'Played',forfeit:'Forfeit',wildcard:'Wildcard',wcGame:'Wildcard match · Style Points only',qualified:'Qualified for the Main Event',playing:'Playing now',open:'Open',scheduled:'Scheduled',
   pairPrev:'Pairings for this round are published once the previous round is complete.',
   standEmpty:'Standings appear here after the first results of Round 1 are reported.',
   spEmpty:'No Style Points awarded yet. Commentators award them during the Main Event.',
@@ -16,7 +16,7 @@ const L={
  de:{
   tbd:'Offen',notSched:'Noch kein Termin',round:'Runde',
   pairLater:'Paarungen folgen',qNoGame:'Noch kein Spiel',qIn:'Hauptturnier',qOut:'Raus',qTie:'Gleichstand',qCutLine:n=>'Die besten '+n+' ziehen ins Hauptturnier ein',qQual:'Qualifiziert',qWc:'Wildcard?',qWcLine:(x,y)=>'Plätze '+x+'–'+y+': mögliche Wildcards',qEmpty:'Noch keine Quali-Spiele. Angesetzte und gespielte Spiele erscheinen hier.',awaiting:'Warten auf Teams',completed:'Abgeschlossen',inProgress:'Läuft',
-  team:'Team',played:'Gespielt',wildcard:'Wildcard',wcGame:'Wildcard-Spiel · nur Style Points',qualified:'Fürs Hauptturnier qualifiziert',playing:'Läuft gerade',open:'Offen',scheduled:'Angesetzt',
+  team:'Team',played:'Gespielt',forfeit:'Kampflos',wildcard:'Wildcard',wcGame:'Wildcard-Spiel · nur Style Points',qualified:'Fürs Hauptturnier qualifiziert',playing:'Läuft gerade',open:'Offen',scheduled:'Angesetzt',
   pairPrev:'Paarungen für diese Runde erscheinen, sobald die vorherige Runde abgeschlossen ist.',
   standEmpty:'Die Tabelle erscheint, sobald die ersten Ergebnisse aus Runde 1 gemeldet sind.',
   spEmpty:'Noch keine Style Points vergeben. Die Kommentatoren vergeben sie während des Hauptturniers.',
@@ -26,7 +26,7 @@ const L={
  ru:{
   tbd:'Не определено',notSched:'Время не назначено',round:'Раунд',
   pairLater:'Пары позже',qNoGame:'Ещё не играла',qIn:'Основной этап',qOut:'Выбыла',qTie:'Ничья',qCutLine:n=>'Лучшие '+n+' проходят в основной этап',qQual:'Прошла',qWc:'Вайлдкард?',qWcLine:(x,y)=>'Места '+x+'–'+y+': возможные вайлдкарды',qEmpty:'Отборочных игр пока нет. Назначенные и сыгранные игры появятся здесь.',awaiting:'Ожидание команд',completed:'Завершён',inProgress:'Идёт',
-  team:'Команда',played:'Сыгран',wildcard:'Вайлдкард',wcGame:'Матч вайлдкардов · только очки стиля',qualified:'Прошли в основной этап',playing:'Идёт сейчас',open:'Открыт',scheduled:'Назначен',
+  team:'Команда',played:'Сыгран',forfeit:'Техническое поражение',wildcard:'Вайлдкард',wcGame:'Матч вайлдкардов · только очки стиля',qualified:'Прошли в основной этап',playing:'Идёт сейчас',open:'Открыт',scheduled:'Назначен',
   pairPrev:'Пары этого раунда публикуются после завершения предыдущего.',
   standEmpty:'Таблица появится после первых результатов раунда 1.',
   spEmpty:'Очки стиля ещё не начислены. Комментаторы начисляют их во время основного этапа.',
@@ -117,7 +117,7 @@ if(document.getElementById('qstand')){
 const card=(m,no)=>{
  const done=!!m[2],side=(k,c)=>`<div class="side ${c}${done&&m[2]!==k?' lose':''}"><span class="ab">${L.team} ${c.toUpperCase()}</span><h5>${nm(k)}${done?`<span class="res ${m[2]===k?'W':'L'}">${m[2]===k?'W':'L'}</span>`:''}</h5><p>${esc(pl(k,m[4]&&m[4][k]))}</p></div>`;
  const notS=!m[3]||m[3]==='Not scheduled yet',now=!!m[3]&&m[3][0]==='!';
- const mid=done?`<div class="mid"><div class="score">${m[2]===m[0]?'1 – 0':'0 – 1'}</div>${m[3]&&!notS?`<span class="st">${esc(m[3])}</span>`:''}<span class="chip">${L.played}</span></div>`:`<div class="mid"><div class="score">vs</div><span class="st">${esc(stTxt((m[3]||'Not scheduled yet').replace(/^!/,'')))}</span><span class="chip${notS?'':' live'}">${notS?L.open:now?L.playing:L.scheduled}</span></div>`;
+ const mid=done?`<div class="mid"><div class="score">${m[2]===m[0]?'1 – 0':'0 – 1'}</div>${m[3]&&!notS?`<span class="st">${esc(m[3])}</span>`:''}<span class="chip">${m[4]&&m[4].ff?L.forfeit:L.played}</span></div>`:`<div class="mid"><div class="score">vs</div><span class="st">${esc(stTxt((m[3]||'Not scheduled yet').replace(/^!/,'')))}</span><span class="chip${notS?'':' live'}">${notS?L.open:now?L.playing:L.scheduled}</span></div>`;
  const wcg=no==='WC';
  return `<div class="match${no?' num':''}${wcg?' wcm':''}">${no?`<span class="mno${wcg?' wcn':''}" aria-label="${wcg?L.wcGame:'Game '+no}">${no}</span>`:''}${side(m[0],'a')}${mid.replace('<div class="mid">',wcg?`<div class="mid"><span class="wctag">${L.wcGame}</span>`:'<div class="mid">')}${side(m[1],'b')}${m[5]?`<p class="mnote">${esc(m[5])}</p>`:''}</div>`;
 };
