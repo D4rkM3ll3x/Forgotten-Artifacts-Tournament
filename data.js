@@ -78,6 +78,7 @@ const SP=[
  ['i',45,'40 for stealing back their Castellan, 5 for a naming convention that made the commentators laugh'],
  ['e',30,'30 for backdooring Exarsist and killing a city'],
  ['n',25,'25 for stealing a Castellan'],
+ ['l',10,'10 for snori deleting HWT to spawn an extra bee'],
  ['f',5,'5 for being able to get a compliment out of Thentox'],
  ['g',5,'5 for a Warboss who survived. Either very lucky or very skilled?']
 ];
