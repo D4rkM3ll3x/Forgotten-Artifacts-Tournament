@@ -18,7 +18,7 @@ const T={
  m:{n:'GL4L',p:[['Sanyos','Space Marines','sanyos7768'],['Slickback','Necrons','.patohitler']]},
  n:{n:'Ultrarabbis',p:[['dirolka','Adeptus Mechanicus','dirolka5361'],['Кощькц','Chaos Space Marines','merzota14_79828']]},
  // Line-up for a single wildcard game only, not a registered team (adhoc: not shown on the Teams page or in the qualifier)
- o:{n:'Random Moves',p:[['OldManSart','Craftworld Aeldari','sart_rts'],['mefisto',"T'au",'mrhardcoree']],adhoc:1}
+ o:{n:'Random Moves',p:[['mefisto',"T'au",'mrhardcoree'],['Ichigo','Astra Militarum','ichigo09854']],adhoc:1}
 
 };
 
@@ -68,7 +68,7 @@ const R=[
  // Round 1
  [['e','a','a','Sat, Dec 12 · 5:00 PM UTC',{},'Backdoor action'],['h','g','g','Mon, Dec 14 · 6:00 PM UTC',{},'Last minute action'],['l','j','j','Mon, Dec 14 · 7:00 PM UTC',{j:['M3ll3x','Fuziorak']},'MVBeeees'],['k','c','c','Fri, Dec 11 · 5:00 PM UTC',{c:['Why','BlackCanario']},'Burn it Baby'],['f','b','b','Sun, Dec 13 · 5:00 PM UTC',{},'How to turn a 2v2 into a 1v1'],['i','n','i','Sat, Dec 12 · 8:30 AM UTC',{},'4 Books and affordable Intelligence']],
  // Round 2
- [['c','a','','Sun, Dec 20 · 5:00 PM UTC'],['b','g','g','Wed, Dec 16 · 4:00 PM UTC',{},'If in doubt, pull out'],['h','j','','Tue, Dec 22 · 6:00 PM UTC',{j:['M3ll3x','peppi']}],['l','e','e','Fri, Dec 18 · 5:00 PM UTC',{ff:1},'Technical forfeit by Armageddon Relics'],['f','k','','Sat, Dec 19 · 2:00 PM UTC'],['i','o','','Sat, Dec 19 · 10:00 AM UTC']],
+ [['c','a','','Sun, Dec 20 · 5:00 PM UTC'],['b','g','g','Wed, Dec 16 · 4:00 PM UTC',{},'If in doubt, pull out'],['h','j','','Tue, Dec 22 · 6:00 PM UTC',{j:['M3ll3x','peppi']}],['l','e','e','Fri, Dec 18 · 5:00 PM UTC',{ff:1},'Technical forfeit by Armageddon Relics'],['f','k','','Sun, Dec 20 · 10:00 PM UTC'],['i','o','','Sat, Dec 19 · 10:00 AM UTC']],
  [],[],[]
 ];
 
