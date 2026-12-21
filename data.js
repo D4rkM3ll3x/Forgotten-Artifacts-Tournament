@@ -18,7 +18,7 @@ const T={
  m:{n:'GL4L',p:[['Sanyos','Space Marines','sanyos7768'],['Slickback','Necrons','.patohitler']]},
  n:{n:'Ultrarabbis',p:[['dirolka','Adeptus Mechanicus','dirolka5361'],['Кощькц','Chaos Space Marines','merzota14_79828']]},
  // Line-up for a single wildcard game only, not a registered team (adhoc: not shown on the Teams page or in the qualifier)
- o:{n:'Random Moves',p:[['mefisto',"T'au",'mrhardcoree'],['Ichigo','Astra Militarum','ichigo09854']],adhoc:1}
+ o:{n:'Last Minute',p:[['peppi','Adepta Sororitas','peppi33'],['Johannes',"T'au",'Johannes']],adhoc:1}
 
 };
 
@@ -68,13 +68,14 @@ const R=[
  // Round 1
  [['e','a','a','Sat, Dec 12 · 5:00 PM UTC',{},'Backdoor action'],['h','g','g','Mon, Dec 14 · 6:00 PM UTC',{},'Last minute action'],['l','j','j','Mon, Dec 14 · 7:00 PM UTC',{j:['M3ll3x','Fuziorak']},'MVBeeees'],['k','c','c','Fri, Dec 11 · 5:00 PM UTC',{c:['Why','BlackCanario']},'Burn it Baby'],['f','b','b','Sun, Dec 13 · 5:00 PM UTC',{},'How to turn a 2v2 into a 1v1'],['i','n','i','Sat, Dec 12 · 8:30 AM UTC',{},'4 Books and affordable Intelligence']],
  // Round 2
- [['c','a','','Sun, Dec 20 · 5:00 PM UTC'],['b','g','g','Wed, Dec 16 · 4:00 PM UTC',{},'If in doubt, pull out'],['h','j','','Tue, Dec 22 · 6:00 PM UTC',{j:['M3ll3x','peppi']}],['l','e','e','Fri, Dec 18 · 5:00 PM UTC',{ff:1},'Technical forfeit by Armageddon Relics'],['f','k','','Sun, Dec 20 · 10:00 PM UTC'],['i','o','','Sat, Dec 19 · 10:00 AM UTC']],
+ [['c','a','c','Sun, Dec 20 · 5:00 PM UTC',{c:['Why','BlackCanario']},'67 Research, why not?'],['b','g','g','Wed, Dec 16 · 4:00 PM UTC',{},'If in doubt, pull out'],['h','j','','Tue, Dec 22 · 6:00 PM UTC',{j:['M3ll3x','peppi']}],['l','e','e','Fri, Dec 18 · 5:00 PM UTC',{ff:1},'Technical forfeit by Armageddon Relics'],['f','k','f','Sun, Dec 20 · 10:00 PM UTC',{},'Greed can kill you'],['i','o','o','Sat, Dec 19 · 10:00 AM UTC',{},'Mortified']],
  [],[],[]
 ];
 
 // Style Points, highest first: [team key, points, reason]
 const SP=[
  ['b',60,'50 for saving their Warboss by founding a city, 10 for a Captain who teleported in and then used the ring'],
+ ['c',50,'50 for forcing me to change the rules by using an exploit'],
  ['i',45,'40 for stealing back their Castellan, 5 for a naming convention that made the commentators laugh'],
  ['e',30,'30 for backdooring Exarsist and killing a city'],
  ['n',25,'25 for stealing a Castellan'],
