@@ -70,7 +70,7 @@ const R=[
  // Round 2
  [['c','a','c','Sun, Dec 20 · 5:00 PM UTC',{c:['Why','BlackCanario']},'67 Research, why not?'],['b','g','g','Wed, Dec 16 · 4:00 PM UTC',{},'If in doubt, pull out'],['h','j','j','Tue, Dec 22 · 6:00 PM UTC',{j:['M3ll3x','peppi'],ff:1},'Technical forfeit by The B-Team'],['l','e','e','Fri, Dec 18 · 5:00 PM UTC',{ff:1},'Technical forfeit by Armageddon Relics'],['f','k','f','Sun, Dec 20 · 10:00 PM UTC',{},'Greed can kill you'],['i','o','o','Sat, Dec 19 · 10:00 AM UTC',{},'Mortified']],
  // Round 3 (draft)
- [['g','c','','Not scheduled yet'],['h','k','','Not scheduled yet']],
+ [['g','c','','Not scheduled yet'],['j','e','','Not scheduled yet'],['b','a','','Not scheduled yet'],['h','k','','Not scheduled yet'],['f','_','','Not scheduled yet']],
  [],[]
 ];
 
