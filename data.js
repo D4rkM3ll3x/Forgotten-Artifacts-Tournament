@@ -46,6 +46,8 @@ const MAIN=['h','g','j','a','f','e','l','b','k','c'];
 // Number of wildcard places in the Main Event. The wildcard teams change from round to round (chosen by the organizer),
 // so the overview only shows "Wildcard" bubbles; the wildcard game itself is entered in R like any other game.
 const WCS=2;
+// Teams that left the Main Event (cannot continue). Shown at the bottom of the standings as "Eliminated", without a place.
+const OUT=['l'];
 const QG=[
  ['j','g','g','Tue, Dec 1 · 4:15 PM UTC · Turn 27',{j:['M3ll3x','peppi']},"Finished by an Ork boss 2v1 rush on M3ll3x's city."],
  ['j','g','g','Tue, Dec 1 · 5:30 PM UTC · Turn 38',{j:['M3ll3x','peppi']},'Da Boss Again'],

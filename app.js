@@ -8,7 +8,7 @@ const L={
   pairLater:'Pairings follow',qNoGame:'No game yet',qIn:'Main Event',qOut:'Out',qTie:'Tie',qCutLine:n=>'Top '+n+' advance to the Main Event',qQual:'Qualified',qWc:'Wildcard?',qWcLine:(x,y)=>'Places '+x+'–'+y+': potential Wildcards',qEmpty:'No qualifier games yet. Scheduled and played games appear here.',awaiting:'Awaiting teams',completed:'Completed',inProgress:'In progress',
   team:'Team',played:'Played',forfeit:'Forfeit',wildcard:'Wildcard',wcGame:'Wildcard match · Style Points only',qualified:'Qualified for the Main Event',playing:'Playing now',open:'Open',scheduled:'Scheduled',
   pairPrev:'Pairings for this round are published once the previous round is complete.',
-  standEmpty:'Standings appear here after the first results of Round 1 are reported.',
+  out:'Eliminated',standEmpty:'Standings appear here after the first results of Round 1 are reported.',
   spEmpty:'No Style Points awarded yet. Commentators award them during the Main Event.',
   soloEmpty:'No solo players at the moment.',discord:'Discord',form:'Form',
   thPlayer:'Player',thFaction:'Faction',thDiscord:'Discord'
@@ -18,7 +18,7 @@ const L={
   pairLater:'Paarungen folgen',qNoGame:'Noch kein Spiel',qIn:'Hauptturnier',qOut:'Raus',qTie:'Gleichstand',qCutLine:n=>'Die besten '+n+' ziehen ins Hauptturnier ein',qQual:'Qualifiziert',qWc:'Wildcard?',qWcLine:(x,y)=>'Plätze '+x+'–'+y+': mögliche Wildcards',qEmpty:'Noch keine Quali-Spiele. Angesetzte und gespielte Spiele erscheinen hier.',awaiting:'Warten auf Teams',completed:'Abgeschlossen',inProgress:'Läuft',
   team:'Team',played:'Gespielt',forfeit:'Kampflos',wildcard:'Wildcard',wcGame:'Wildcard-Spiel · nur Style Points',qualified:'Fürs Hauptturnier qualifiziert',playing:'Läuft gerade',open:'Offen',scheduled:'Angesetzt',
   pairPrev:'Paarungen für diese Runde erscheinen, sobald die vorherige Runde abgeschlossen ist.',
-  standEmpty:'Die Tabelle erscheint, sobald die ersten Ergebnisse aus Runde 1 gemeldet sind.',
+  out:'Ausgeschieden',standEmpty:'Die Tabelle erscheint, sobald die ersten Ergebnisse aus Runde 1 gemeldet sind.',
   spEmpty:'Noch keine Style Points vergeben. Die Kommentatoren vergeben sie während des Hauptturniers.',
   soloEmpty:'Aktuell keine Einzelspieler.',discord:'Discord',form:'Form',
   thPlayer:'Spieler',thFaction:'Fraktion',thDiscord:'Discord'
@@ -28,7 +28,7 @@ const L={
   pairLater:'Пары позже',qNoGame:'Ещё не играла',qIn:'Основной этап',qOut:'Выбыла',qTie:'Ничья',qCutLine:n=>'Лучшие '+n+' проходят в основной этап',qQual:'Прошла',qWc:'Вайлдкард?',qWcLine:(x,y)=>'Места '+x+'–'+y+': возможные вайлдкарды',qEmpty:'Отборочных игр пока нет. Назначенные и сыгранные игры появятся здесь.',awaiting:'Ожидание команд',completed:'Завершён',inProgress:'Идёт',
   team:'Команда',played:'Сыгран',forfeit:'Техническое поражение',wildcard:'Вайлдкард',wcGame:'Матч вайлдкардов · только очки стиля',qualified:'Прошли в основной этап',playing:'Идёт сейчас',open:'Открыт',scheduled:'Назначен',
   pairPrev:'Пары этого раунда публикуются после завершения предыдущего.',
-  standEmpty:'Таблица появится после первых результатов раунда 1.',
+  out:'Выбыли',standEmpty:'Таблица появится после первых результатов раунда 1.',
   spEmpty:'Очки стиля ещё не начислены. Комментаторы начисляют их во время основного этапа.',
   soloEmpty:'Сейчас нет игроков без команды.',discord:'Discord',form:'Форма',
   thPlayer:'Игрок',thFaction:'Фракция',thDiscord:'Discord'
@@ -152,12 +152,13 @@ if(typeof QDONE!=='undefined'&&QDONE)document.querySelectorAll('#qualifier h2,#q
 const ml=document.getElementById('melive');
 if(ml){let r=R.findIndex(ms=>!ms.length||ms.some(m=>!m[2]));if(r<0)r=R.length-1;ml.textContent+=' · '+L.round+' '+(r+1)}
 // standings
-const st=(MN.length?MN:real).slice().sort((x,y)=>rec[y][0]-rec[x][0]||rec[x][1]-rec[y][1]||T[x].n.localeCompare(T[y].n));
+const OU=typeof OUT!=='undefined'?OUT:[];
+const st=(MN.length?MN:real).slice().sort((x,y)=>OU.includes(x)-OU.includes(y)||rec[y][0]-rec[x][0]||rec[x][1]-rec[y][1]||T[x].n.localeCompare(T[y].n));
 let rank=0,prev='';
 const anyPlayed=R.some(ms=>ms.some(m=>m[2]));
-document.getElementById('stand').innerHTML=!anyPlayed&&!MN.length?`<tr><td colspan="6" class="emptyrow">${L.standEmpty}</td></tr>`:st.map((k,i)=>{const key=rec[k].join();if(key!==prev){rank=anyPlayed?i+1:'–';prev=key}
+document.getElementById('stand').innerHTML=!anyPlayed&&!MN.length?`<tr><td colspan="6" class="emptyrow">${L.standEmpty}</td></tr>`:st.map((k,i)=>{const out=OU.includes(k);const key=rec[k].join();if(!out&&key!==prev){rank=anyPlayed?i+1:'–';prev=key}
  const fm=form[k].map(r=>`<i class="${r}">${r}</i>`).join('')+'<i class="O"></i>'.repeat(5-form[k].length);
- return `<tr><td class="rk">${rank}</td><td><span class="tm">${nm(k)}</span><span class="fx">${esc(pl(k))}</span></td><td class="n hm">${rec[k][0]+rec[k][1]}</td><td class="n">${rec[k][0]}</td><td class="n">${rec[k][1]}</td><td class="hm"><span class="form" aria-label="${L.form}">${fm}</span></td></tr>`}).join('');
+ return `<tr${out?' class="out"':''}><td class="rk">${out?'–':rank}</td><td><span class="tm">${nm(k)}</span>${out?`<span class="chip">${L.out}</span>`:''}<span class="fx">${esc(pl(k))}</span></td><td class="n hm">${rec[k][0]+rec[k][1]}</td><td class="n">${rec[k][0]}</td><td class="n">${rec[k][1]}</td><td class="hm"><span class="form" aria-label="${L.form}">${fm}</span></td></tr>`}).join('');
 // style points
 const mx=SP.length?SP[0][1]:1;
 document.getElementById('sp').innerHTML=SP.length?SP.map((r,i)=>`<li><div class="top"><span><b>${i+1}.</b> ${nm(r[0])}</span><b>${r[1]}</b></div><div class="bar"><span style="width:${r[1]/mx*100}%"></span></div><div class="why">${esc(r[2])}</div></li>`).join(''):`<li class="empty">${L.spEmpty}</li>`;
